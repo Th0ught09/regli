@@ -76,6 +76,8 @@ struct App {
     matches: StatefulList<ProcessedLine<String>>,
     /// non matched strings
     misses: StatefulList<ProcessedLine<String>>,
+    hashed_matches: HashSet<ProcessedLine<String>>,
+    hashed_misses: HashSet<ProcessedLine<String>>,
     /// user input
     message: String,
     /// files being searched
