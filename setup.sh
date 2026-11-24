@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+
+unset PATH
+for p in $baseInputs $buildInputs; do
+    if [ -d $p/bin ]; then
+        export PATH="$p/bin${PATH:+:}$PATH"
+    fi
+    if [ -d $p/lib/pkgconfig ]; then
+        export PKG_CONFIG_PATH="$p/lib/pkgconfig${PKG_CONFIG_PATH:
+        +:}$PKG_CONFIG_PATH"
+    fi
+done
+function checkPhase() {
+    cargo check
+}
+function buildPhase() {
+    cargo build
+}
+function installPhase() {
+    cargo install
+}
+function genericBuild() {
+    checkPhase
+    buildPhase
+    installPhase
+}
