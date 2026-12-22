@@ -1,5 +1,3 @@
-#!/usr/bin/env sh
-
 unset PATH
 for p in $baseInputs $buildInputs; do
     if [ -d $p/bin ]; then
