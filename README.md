@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/bfdf72de-ce5d-44cc-8743-1a9d89ece163
+
 # Regli
 
 REGex LIve parser, a tui tool that allows you to filter matches and non
