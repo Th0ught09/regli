@@ -7,9 +7,12 @@
     outputs = {self, nixpkgs }:
         let
             pkgs = nixpkgs.legacyPackages.x86_64-linux;
-            mkDerivation = import ./autotools.nix pkgs;
+            mkDerivation = import ./autotools.nix pkgs ;
         in
-        mkDerivation {
-                name = "regli";
+        {
+            packages.x86_64-linux.default = mkDerivation {
+                    name = "regli";
+                    baseInputs = with pkgs; [ cargo ];
+            };
         };
 }
